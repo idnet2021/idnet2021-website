@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#062c83">
+<title>IDNET2021 - Internet Solution</title>
+<style>
+:root{--navy:#06246f;--blue:#0868df;--bright:#0877f2;--ink:#09256d;--pale:#eff8ff;--cyan:#70d6ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eaf5ff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+.site{width:100%;overflow:hidden;background:#f3f9ff}
+header{height:60px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,58px);position:relative;z-index:5;box-shadow:0 2px 12px #061f6020}
+.brand{display:flex;align-items:center;min-width:250px;height:60px}.brand img{display:block;width:250px;height:58px;object-fit:contain;object-position:left center}
+.brand-mark{position:relative;width:34px;height:25px;border-top:6px solid #087be8;border-radius:100% 100% 0 0;transform:rotate(-18deg);margin-right:-9px}
+.brand-mark:after{content:"";position:absolute;width:22px;height:13px;border-top:4px solid #16a7e9;border-radius:100%;left:7px;top:1px}
+.brand span:last-child{white-space:nowrap}
+nav{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700}
+nav a{height:60px;display:flex;align-items:center;border-bottom:3px solid transparent;padding-top:3px}
+nav a:first-child,nav a:hover{color:#0067df;border-color:#0877ed}
+.header-call{background:#0871e9;color:white;padding:10px 18px;border-radius:24px;font-size:13px;font-weight:700;white-space:nowrap}
+.menu{display:none;border:0;background:none;font-size:29px;color:#09256d}
+.hero{height:350px;position:relative;isolation:isolate;overflow:hidden;background:#031a58 url("https://raw.githubusercontent.com/idnet2021/idnet2021-website/refs/heads/main/file_000000009ca882079d95ab7498b45296.png") center center/cover no-repeat;color:white}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,18,69,.94) 0%,rgba(2,22,75,.87) 36%,rgba(2,22,75,.1) 70%)}
+.hero-copy{padding:28px clamp(24px,5.5vw,60px);max-width:650px;position:relative;z-index:1}
+.pill{display:inline-block;background:#0866d8;color:#fff;border-radius:20px;padding:7px 18px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(38px,4.4vw,52px);line-height:.99;letter-spacing:-1.6px;margin:8px 0 10px;font-weight:800}
+.hero h1 span{color:#9adfff}
+.hero p{font-size:16px;line-height:1.45;margin:0 0 10px;max-width:485px;color:#f3f7ff}
+.price{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#0871eb;border-radius:16px;padding:9px 27px 8px;min-width:307px;font-size:18px;font-weight:800;line-height:1.25}
+.price small{font-size:13px;font-weight:500}
+.actions{display:flex;gap:12px;margin-top:10px}
+.btn{height:37px;display:inline-flex;align-items:center;justify-content:center;border-radius:24px;padding:0 21px;background:#0874ed;color:#fff;font-size:13px;font-weight:700}
+.btn.outline{background:#071e5e66;border:1.5px solid white}
+.hero-foot{position:absolute;bottom:0;left:0;right:0;height:26px;background:linear-gradient(180deg,transparent,#001c60aa);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:3px;font-weight:800}
+.hero:after{content:"";position:absolute;bottom:-17px;left:-3%;width:106%;height:30px;background:#eef8ff;border-radius:50% 50% 0 0;z-index:2}
+.why{padding:12px clamp(18px,5vw,58px) 8px;background:#f1f9ff;text-align:center}
+.section-label{display:inline-block;background:#bceaff;border-radius:16px;padding:4px 15px;font-size:13px;font-weight:800;color:#0a4b9c}
+.why h2{font-size:27px;margin:6px 0 3px;line-height:1.1;color:#08266f}
+.why-intro{margin:0 auto 8px;font-size:14px;line-height:1.4;max-width:800px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:990px;margin:0 auto}
+.card{min-height:112px;padding:10px 13px 9px;background:#fff;border:1px solid #e0edfa;border-radius:15px;box-shadow:0 4px 13px #164e8710}
+.card-icon{height:31px;color:#0877ec;font-size:31px;line-height:31px;font-weight:800}
+.card h3{font-size:15px;margin:4px 0 4px;color:#08256a}
+.card p{font-size:12px;line-height:1.3;margin:0;color:#11275a}
+.profile{padding:12px clamp(20px,4.5vw,48px) 12px;display:grid;grid-template-columns:43% 57%;align-items:center;gap:12px;background:#f1f9ff}
+.family{height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.family img{width:100%;height:100%;object-fit:contain;object-position:center}
+.profile-copy{padding:0 14px}
+.profile-copy h2{font-size:29px;line-height:1.02;margin:5px 0;color:#09266e}
+.profile-copy h2 span{color:#0874e9}
+.profile-copy p{font-size:13px;line-height:1.35;margin:5px 0 8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 15px;font-size:12px}
+.checks span:before{content:"✓";display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;background:#0877e9;color:white;font-weight:bold;margin-right:7px}
+.service{position:relative;min-height:105px;padding:10px clamp(22px,5.5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#d9f2ff 0%,#f8fcff 60%,#d9f1ff 100%);overflow:hidden}
+.service:after{content:"";position:absolute;bottom:-40px;left:-4%;width:110%;height:65px;background:linear-gradient(90deg,#b9e7ff,#eefaff,#70c8ff);border-radius:50% 50% 0 0;z-index:0}
+.service-copy{position:relative;z-index:1}
+.service h2{font-size:19px;margin:4px 0 2px}
+.service p{font-size:12px;margin:0 0 5px}
+.service-price{display:inline-block;background:#075cc9;color:white;padding:5px 30px;border-radius:8px;font-size:14px;font-weight:800}
+.router{position:relative;z-index:1;width:175px;height:48px;margin:10px 12px 0 0;border-radius:8px 8px 13px 13px;background:linear-gradient(#fff,#c5e6ff);border:2px solid #9cc9ed;box-shadow:0 7px 12px #1c559044;display:flex;align-items:center;justify-content:center;color:#0875ed;font-size:37px}
+.router:before,.router:after{content:"";position:absolute;top:-40px;width:4px;height:47px;background:#233e63;border-radius:3px}
+.router:before{left:15px;transform:rotate(5deg)}.router:after{right:15px;transform:rotate(-5deg)}
+.contact{padding:10px clamp(22px,5.5vw,60px);min-height:77px;background:#f9fcff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.contact h2{font-size:18px;margin:3px 0}
+.contact p{font-size:12px;line-height:1.3;margin:0;max-width:460px}
+.contact-right{display:flex;align-items:center;gap:17px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#08c66a;color:white;border-radius:30px;padding:12px 18px;font-size:13px;font-weight:800;box-shadow:0 5px 13px #08a95b30;white-space:nowrap}
+.number{font-size:13px;font-weight:800;border-left:2px solid #075fc9;padding:8px 0 8px 16px;white-space:nowrap}
+footer{height:42px;background:linear-gradient(90deg,#05256d,#064eaa);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5.5vw,60px);font-size:11px}
+@media(min-width:1200px){.site{max-width:1096px;margin:0 auto;box-shadow:0 0 30px #052d7630}.hero{height:350px}}
+@media(max-width:760px){
+ header{height:62px;padding:0 17px}.brand{min-width:0;height:62px}.brand img{width:215px;height:58px}.menu{display:block}
+ nav{display:none}
+ .header-call{display:none}
+ .hero{height:336px;background-position:58% center}
+ .hero:before{background:linear-gradient(90deg,rgba(2,19,69,.91) 0%,rgba(2,23,74,.75) 58%,rgba(2,22,75,.2) 100%)}
+ .hero-copy{padding:22px 17px}
+ .hero h1{font-size:32px;line-height:1.04;letter-spacing:-.8px;margin:9px 0}
+ .hero p{font-size:13px;line-height:1.35;max-width:300px;margin-bottom:10px}
+ .pill{font-size:12px;padding:6px 13px}
+ .price{min-width:0;width:min(100%,295px);font-size:16px;padding:8px 12px}
+ .price small{font-size:12px}
+ .actions{gap:8px;margin-top:11px}.btn{height:37px;padding:0 13px;font-size:11px}
+ .hero-foot{height:20px;font-size:8px;letter-spacing:1.6px}
+ .why{padding:12px 13px 8px}
+ .why h2{font-size:22px;margin:7px 0 5px}
+ .why-intro{font-size:12px;line-height:1.35;margin-bottom:10px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{min-height:102px;padding:9px 7px;border-radius:12px}
+ .card-icon{font-size:26px;height:28px;line-height:28px}
+ .card h3{font-size:13px;margin:4px 0}
+ .card p{font-size:10px;line-height:1.25}
+ .profile{padding:12px 13px 16px;grid-template-columns:37% 63%;gap:5px;align-items:center}
+ .family{height:148px}
+ .profile-copy{padding:0 2px 0 5px}
+ .profile-copy .section-label{font-size:10px;padding:3px 9px}
+ .profile-copy h2{font-size:19px;line-height:1.03;margin:5px 0}
+ .profile-copy p{font-size:10px;line-height:1.27;margin:5px 0}
+ .checks{grid-template-columns:1fr;gap:4px;font-size:9px}
+ .checks span:before{width:13px;height:13px;font-size:9px;margin-right:4px}
+ .service{min-height:108px;padding:10px 16px}
+ .service h2{font-size:16px}.service p{font-size:10px;max-width:270px}
+ .service-price{font-size:10px;padding:5px 10px}
+ .router{width:95px;height:35px;margin:18px 5px 0 0;font-size:28px;flex-shrink:0}
+ .router:before,.router:after{height:36px;top:-31px}
+ .contact{padding:10px 16px;min-height:104px;align-items:flex-start;flex-direction:column;gap:9px}
+ .contact h2{font-size:16px}.contact p{font-size:10px;max-width:100%}
+ .contact-right{width:100%;gap:10px;justify-content:space-between}
+ .wa{font-size:10px;padding:10px 12px}.number{font-size:10px;padding-left:9px}
+ footer{height:auto;min-height:36px;padding:9px 15px;font-size:9px;gap:8px}
+}
+@media(max-width:380px){.profile{grid-template-columns:34% 66%}.family{height:130px}.profile-copy h2{font-size:17px}.checks{font-size:8px}.btn{padding:0 10px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="site">
+<header>
+  <a class="brand" href="#beranda" aria-label="IDNET2021"><img src="https://raw.githubusercontent.com/idnet2021/idnet2021-payment/refs/heads/main/file_00000000a210820792a66eca59aedb18.png" alt="Logo IDNET2021"></a>
+  <nav aria-label="Menu utama">
+    <a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#informasi">Informasi</a><a href="#jangkauan">Area Jangkauan</a><a href="#kontak">Kontak</a>
+  </nav>
+  <a class="header-call" href="#kontak">☎ &nbsp;Hubungi Kami</a>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+ <div class="hero-copy">
+  <span class="pill">Internet untuk Warga</span>
+  <h1>Internet Rumah,<br><span>Harga Bersahabat!</span></h1>
+  <p>Nikmati koneksi internet untuk mendukung kebutuhan keluarga, belajar, bekerja, dan aktivitas digital sehari-hari.</p>
+  <div class="price">Hanya Rp150 Ribuan / Bulan<small>Biaya instalasi Rp300.000</small></div>
+  <div class="actions"><a class="btn" href="#kontak">Tanyakan Layanan&nbsp; ›</a><a class="btn outline" href="#profil">Kenali IDNET2021&nbsp; ›</a></div>
+ </div>
+ <div class="hero-foot">INTERNET SOLUTION · CONNECTING YOUR WORLD</div>
+</section>
+
+<section class="why" id="jangkauan">
+ <span class="section-label">MENGAPA IDNET2021?</span>
+ <h2>Koneksi untuk aktivitas tanpa batas</h2>
+ <p class="why-intro">Kami ingin menghadirkan layanan internet yang mudah dijangkau dan mendukung kebutuhan digital sehari-hari.</p>
+ <div class="cards">
+  <article class="card"><div class="card-icon">∞</div><h3>Unlimited</h3><p>Tanpa ada batasan kuota<br>dan batasan pengguna<br>(Perangkat).</p></article>
+  <article class="card"><div class="card-icon">⬟</div><h3>Mudah &amp; Nyaman</h3><p>Dirancang untuk menemani<br>kebutuhan konektivitas harian.</p></article>
+  <article class="card"><div class="card-icon">♧</div><h3>Layanan Responsif</h3><p>Kami siap membantu menjawab<br>pertanyaan dan informasi layanan.</p></article>
+  <article class="card"><div class="card-icon">👍</div><h3>Harga Bersahabat</h3><p>Dengan langganan Idnet2021 anda bisa menghemat biaya untuk membeli kuota data</p></article>
+ </div>
+</section>
+
+<section class="profile" id="profil">
+ <div class="family"><img src="https://raw.githubusercontent.com/idnet2021/idnet2021-website/refs/heads/main/file_0000000007448207a725f774193b549c.png" alt="Keluarga menggunakan laptop bersama"></div>
+ <div class="profile-copy">
+  <span class="section-label">Profil kami</span>
+  <h2>IDNET2021<br><span>Internet Solution</span></h2>
+  <p>IDNET2021 hadir sebagai pilihan layanan internet rumah untuk membantu keluarga dan masyarakat terhubung dengan dunia digital. Kami mengutamakan kemudahan informasi, komunikasi, dan pelayanan kepada pelanggan.</p>
+  <div class="checks"><span>Informasi mudah diakses</span><span>Dukungan pelanggan</span><span>Harga bersahabat</span><span>Koneksi untuk kebutuhan harian</span></div>
+ </div>
+</section>
+
+<section class="service" id="informasi">
+ <div class="service-copy">
+  <span class="section-label">Informasi layanan</span>
+  <h2>Mulai terhubung bersama IDNET2021</h2>
+  <p>Hubungi kami untuk menanyakan ketersediaan jaringan di lokasi Anda dan detail layanan.</p>
+  <span class="service-price">Hanya Rp150 Ribuan per bulan · Instalasi Rp300.000</span>
+ </div>
+ <div class="router" aria-label="Router WiFi">⌁</div>
+</section>
+
+<section class="contact" id="kontak">
+ <div><span class="section-label">Kontak</span><h2>Mari terhubung dengan kami</h2><p>Ingin mengetahui apakah jaringan IDNET2021 tersedia di wilayah Anda?<br>Hubungi kami untuk mendapatkan informasi lebih lanjut.</p></div>
+ <div class="contact-right"><a class="wa" href="https://wa.me/6287771410642" target="_blank" rel="noopener">◉ &nbsp;Hubungi melalui WhatsApp</a><span class="number">WhatsApp: 0877-7141-0642</span></div>
+</section>
+</main>
+<footer><span>IDNET2021 · Internet Solution</span><span>© 2026 IDNET2021. Internet Terjangkau untuk Keluarga.</span></footer>
+</div>
+
+</body>
+</html>
