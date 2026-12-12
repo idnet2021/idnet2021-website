@@ -31,7 +31,11 @@ nav{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700}
 nav a{height:60px;display:flex;align-items:center;border-bottom:3px solid transparent;padding-top:3px;white-space:nowrap}
 nav a:first-child,nav a:hover{color:#0067df;border-color:#0877ed}
 .header-call{background:#0871e9;color:white;padding:10px 18px;border-radius:24px;font-size:13px;font-weight:700;white-space:nowrap}
-.menu{display:none;border:0;background:none;font-size:29px;color:#09256d}
+.menu{display:none;border:0;background:none;font-size:28px;line-height:1;padding:4px 8px;color:#09256d;cursor:pointer}
+.mobile-nav{display:none;background:#fff;border-top:1px solid #e3eef9;box-shadow:0 8px 20px #061f6018;padding:8px 17px 14px;position:relative;z-index:4}
+.mobile-nav a{display:block;padding:10px 4px;border-bottom:1px solid #eef5fc;font-size:13px;font-weight:700;color:#09256d}
+.mobile-nav a:last-child{border-bottom:0;color:#069c54}
+.mobile-nav.open{display:block}
 .hero{height:350px;position:relative;isolation:isolate;overflow:hidden;background:#031a58 url("https://raw.githubusercontent.com/idnet2021/idnet2021-website/refs/heads/main/file_000000009ca882079d95ab7498b45296.png") center center/cover no-repeat;color:white}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,18,69,.94) 0%,rgba(2,22,75,.87) 36%,rgba(2,22,75,.1) 70%)}
 .hero-copy{padding:28px clamp(24px,5.5vw,60px);max-width:650px;position:relative;z-index:1}
@@ -83,7 +87,7 @@ nav a:first-child,nav a:hover{color:#0067df;border-color:#0877ed}
 footer{height:42px;background:linear-gradient(90deg,#05256d,#064eaa);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5.5vw,60px);font-size:11px}
 @media(min-width:1200px){.site{max-width:1096px;margin:0 auto;box-shadow:0 0 30px #052d7630}.hero{height:350px}}
 @media(max-width:760px){
- header{height:62px;padding:0 17px}.brand{min-width:0;height:62px}.brand img{width:215px;height:58px}.menu{display:block}
+ header{height:62px;padding:0 17px}.brand{min-width:0;height:62px}.brand img{width:205px;height:56px}.menu{display:block}
  nav{display:none}
  .header-call{display:none}
  .hero{height:356px;background-position:58% center}
@@ -123,6 +127,7 @@ footer{height:42px;background:linear-gradient(90deg,#05256d,#064eaa);color:#fff;
  .wa{font-size:10px;padding:10px 12px}.number{font-size:10px;padding-left:9px}
  footer{height:auto;min-height:36px;padding:9px 15px;font-size:9px;gap:8px}
 }
+@media(min-width:761px){.mobile-nav{display:none!important}}
 @media(max-width:380px){.profile{grid-template-columns:34% 66%}.family{height:130px}.profile-copy h2{font-size:17px}.checks{font-size:8px}.btn{padding:0 9px;font-size:10px}}
 </style>
 </head>
@@ -140,7 +145,16 @@ footer{height:42px;background:linear-gradient(90deg,#05256d,#064eaa);color:#fff;
     <a href="#kontak">Kontak</a>
   </nav>
   <a class="header-call" href="#kontak">☎ &nbsp;Hubungi Kami</a>
+  <button class="menu" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
 </header>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#beranda" onclick="closeMenu()">Beranda</a>
+  <a href="#profil" onclick="closeMenu()">Profil</a>
+  <a href="#informasi" onclick="closeMenu()">Informasi</a>
+  <a href="#jangkauan" onclick="closeMenu()">Area Jangkauan</a>
+  <a href="#kontak" onclick="closeMenu()">Kontak</a>
+  <a href="https://pelanggan.idnet2021.com" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Cek Pelanggan ›</a>
+</div>
 
 <main>
 <section class="hero" id="beranda">
@@ -198,5 +212,20 @@ footer{height:42px;background:linear-gradient(90deg,#05256d,#064eaa);color:#fff;
 
 <footer><span>IDNET2021 · Internet Solution</span><span>© 2026 IDNET2021. Internet Terjangkau untuk Keluarga.</span></footer>
 </div>
+
+<script>
+function toggleMenu(){
+  var nav=document.getElementById("mobileNav");
+  var btn=document.querySelector(".menu");
+  var isOpen=nav.classList.toggle("open");
+  btn.setAttribute("aria-expanded",isOpen?"true":"false");
+}
+function closeMenu(){
+  var nav=document.getElementById("mobileNav");
+  var btn=document.querySelector(".menu");
+  nav.classList.remove("open");
+  btn.setAttribute("aria-expanded","false");
+}
+</script>
 </body>
 </html>
